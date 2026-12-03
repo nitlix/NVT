@@ -10,12 +10,6 @@ import "./animations.scss";
 import "@/backbone/themes.scss";
 
 // =====================
-// Google Font (Inter)
-// =====================
-// import { Inter } from "next/font/google";
-// const inter = Inter({ subsets: ["latin"] });
-
-// =====================
 // Geist Font (By Vercel)
 // =====================
 import { GeistSans } from "@/fonts/Geist/GeistSans";
@@ -32,7 +26,7 @@ import { metaGen, setDefaults } from "nitlix-metagen";
 setDefaults({
     title: "Nitlix Prebuilt App",
     description:
-        "This is the default description for the NNT Next.JS template. Feel free to change it.",
+        "This is the default description for the NVT (Nitlix Vinext Template). Feel free to change it.",
 });
 export const metadata = metaGen();
 

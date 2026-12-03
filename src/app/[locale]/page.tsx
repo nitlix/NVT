@@ -6,7 +6,7 @@ const pageTranslations = {
             <>
                 Welcome to{" "}
                 <span className="bg-gradient-to-r from-blue-500 to-red-500 dark:from-orange-500 dark:to-pink-500 text-transparent bg-clip-text">
-                    NNT V2.
+                    NVT.
                 </span>
             </>
         ),
@@ -17,7 +17,7 @@ const pageTranslations = {
             <>
                 Willkommen bei{" "}
                 <span className="bg-gradient-to-r from-blue-500 to-red-500 dark:from-orange-500 dark:to-pink-500 text-transparent bg-clip-text">
-                    NNT V2.
+                    NVT.
                 </span>
             </>
         ),

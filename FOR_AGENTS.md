@@ -1,10 +1,22 @@
-# NNT — Agent Overview
+# NVT — Agent Overview
 
-This repository is a **Next.js App Router template** that ships with a small “app backbone” (navigation + smooth scrolling), basic **i18n routing**, theme switching, and optional **Cloudflare Workers** tooling.
+This repository is **NVT (Nitlix Vinext Template)**, an App Router template built on **vinext** (Cloudflare's Vite reimplementation of Next.js). It ships with a small “app backbone” (navigation + smooth scrolling), basic **i18n routing**, theme switching, and optional **Cloudflare Workers** tooling.
+
+## Rules (read first)
+
+- **Never** install `next`, add `next.config.*`, or use `next dev` / `next build` / `next start`. Every script goes through Vite (`vite dev`, `vite build`) or the vinext CLIs (`vinext start`, `vinext lint`, `vinext-cloudflare deploy`).
+- **`next/*` imports are fine.** `next/navigation`, `next/font/local`, `next/server`, etc. resolve to vinext's own versions. Before reaching for a less common `next/*` API, check that vinext supports it (`node_modules/vinext/README.md`, the compatibility table).
+- **Config lives in `vite.config.ts`**, not a Next config. Plugins: `@tailwindcss/vite`, `vinext()`, and `@cloudflare/vite-plugin` (build only, RSC environment with SSR as a child). Add Vite plugins, never webpack loaders or Turbopack options.
+- **Vite 8 uses Rolldown + Oxc.** Use `build.rolldownOptions`, `optimizeDeps.rolldownOptions` and `oxc` rather than the old `rollupOptions` / `esbuild` settings.
+- **The site runs on Workers (`workerd`).** No native Node addons (`sharp`, `@resvg/resvg-js`, `@napi-rs/canvas`) in server code. Node built-ins work through `nodejs_compat`.
+- **Bindings:** in app code, use `import { env } from "cloudflare:workers"`. Don't build a custom fetch entry for the site. The site Worker's entry is `vinext/server/app-router-entry` (`wrangler.jsonc`).
+- **Every page renders on each request.** vinext doesn't pre-render at build time the way Next.js does. Use caching or ISR on purpose, where you need it.
+- **Generated files:** vinext writes `next-env.d.ts` and `.next/types/` (typed routes) during dev and build. Both are gitignored; don't edit or delete them in code.
+- **Not available:** Vercel-only features (`@vercel/og`, Vercel KV/Blob/Analytics), AMP, `next/jest` (use Vitest), webpack/Turbopack config.
 
 ## What this project is
 
-- **Framework**: Next.js (App Router) + React
+- **Framework**: vinext (App Router API on Vite 8) + React 19, deployed to Cloudflare Workers
 - **Styling**: Tailwind (v4), SCSS (`.scss`) alongside Tailwind
 - **Theming**: `next-themes` + CSS variables in `src/backbone/themes.scss`
 - **Meta**: `nitlix-metagen` used in `src/app/layout.tsx`
@@ -23,15 +35,14 @@ This repository is a **Next.js App Router template** that ships with a small “
 ## i18n routing (current state)
 
 - There is an App Router locale segment: `src/app/[locale]/page.tsx`.
-- There is also a locale-redirect “proxy/middleware” implementation at `src/proxy.ts`.
-    - It is **not auto-wired by Next.js** from this location. If you want locale redirects, you typically expose this logic via a root `middleware.ts` (or adapt to your desired setup).
+- Locale redirects live in `src/proxy.ts`. vinext picks this up automatically (the Next.js 16 `proxy.ts` rule, which replaced `middleware.ts`) and bundles it into the site Worker. Delete it if you don't want locale redirects.
 
 ## Cloudflare Workers (optional)
 
-Workers are configured to live alongside the Next app.
+A standalone Worker lives alongside the site Worker.
 
 - **Entrypoint**: `src/cloudflare/worker.ts`
-- **Wrangler config**: `wrangler.jsonc`
+- **Wrangler config**: `wrangler-worker.jsonc` (the site Worker itself is `wrangler.jsonc`)
     - uses `compatibility_flags: ["nodejs_compat"]`
     - observability enabled
     - templates for bindings (Durable Objects / KV / D1 / R2) are included as commented blocks
@@ -39,8 +50,8 @@ Workers are configured to live alongside the Next app.
 
 Useful scripts from `package.json`:
 
-- `pnpm ws` → `wrangler dev`
-- `pnpm wt` → `wrangler types`
+- `bun run ws` → `wrangler dev`
+- `bun run wt` → `wrangler types`
 
 ## Key files & directories
 
@@ -52,7 +63,9 @@ Useful scripts from `package.json`:
 - **Backbone**: `src/backbone/*`
 - **Components**: `src/components/*`
 - **DB**: `src/db/*`
-- **Workers**: `src/cloudflare/*`
+- **Workers**: `src/cloudflare/*` (standalone), `wrangler.jsonc` (site)
+- **Build config**: `vite.config.ts`, `vite.env.ts`
+- **Proxy (locale redirects)**: `src/proxy.ts`
 
 ## Environment variables
 
@@ -68,10 +81,17 @@ Useful scripts from `package.json`:
 
 - **`DATABASE_URL`**: required if you use Drizzle/Neon (`src/db/db.ts`) or run drizzle tooling (`drizzle.config.ts`).
 
-## Common commands (pnpm)
+## Common commands (bun)
 
-- **Install**: `pnpm i`
-- **Dev**: `pnpm dev`
-- **Lint**: `pnpm lint`
-- **Worker dev**: `pnpm ws`
-- **Worker types**: `pnpm wt`
+- **Install**: `bun install`
+- **Dev**: `bun run dev`
+- **Build**: `bun run build`
+- **Lint**: `bun run lint`
+- **Deploy site**: `bun run deploy:site`
+- **Deploy standalone Worker**: `bun run deploy:worker`
+- **Worker dev**: `bun run ws`
+- **Worker types**: `bun run wt`
+
+## Branding
+
+`assets/wordmark-{black,white}.svg` is the README wordmark (star + "NVT" in Neue Montreal Medium, -0.025em tracking).

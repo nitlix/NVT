@@ -1,5 +1,5 @@
 {
-    "name": "nnt-worker",
+    "name": "nvt-worker",
     "main": "src/cloudflare/worker.ts",
     "compatibility_date": "2026-03-17",
     "compatibility_flags": ["nodejs_compat"],
@@ -18,8 +18,8 @@
     // "kv_namespaces": [
     //     {
     //         "binding": "KV",
-    //         "namespace_id": "nnt",
-    //         "preview_namespace_id": "nnt",
+    //         "namespace_id": "nvt",
+    //         "preview_namespace_id": "nvt",
     //         "remote": true,
     //     },
     // ],
@@ -28,8 +28,8 @@
     // "d1_databases": [
     //     {
     //         "binding": "D1",
-    //         "database_name": "nnt",
-    //         "preview_database_name": "nnt",
+    //         "database_name": "nvt",
+    //         "preview_database_name": "nvt",
     //         "remote": true,
     //     },
     // ],
@@ -38,8 +38,8 @@
     // "r2_buckets": [
     //     {
     //         "binding": "R2",
-    //         "bucket_name": "nnt",
-    //         "preview_bucket_name": "nnt",
+    //         "bucket_name": "nvt",
+    //         "preview_bucket_name": "nvt",
     //         "remote": true,
     //     },
     // ],

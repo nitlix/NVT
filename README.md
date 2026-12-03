@@ -1,99 +1,103 @@
-<p align="center">
-    <img src="https://static.nitlix.net/github/NNT3.webp" align="center" />
+<h1>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-white.svg">
+    <img alt="NVT" src="assets/wordmark-black.svg" height="48">
+  </picture>
+</h1>
+
+The Nitlix Vinext Template. App Router DX, Vite speed, deployed to Cloudflare Workers.
+
+<p>
+  <img alt="vinext" src="https://img.shields.io/badge/vinext-1.4-0a0a0a.svg?style=for-the-badge&labelColor=000000" height="28">
+  <img alt="Vite" src="https://img.shields.io/badge/Vite-8-0a0a0a.svg?style=for-the-badge&labelColor=000000" height="28">
+  <img alt="React" src="https://img.shields.io/badge/React-19-0a0a0a.svg?style=for-the-badge&labelColor=000000" height="28">
+  <img alt="Tailwind" src="https://img.shields.io/badge/Tailwind-4-0a0a0a.svg?style=for-the-badge&labelColor=000000" height="28">
+  <img alt="Cloudflare Workers" src="https://img.shields.io/badge/Cloudflare-Workers-0a0a0a.svg?style=for-the-badge&labelColor=000000" height="28">
 </p>
 
-## NNT (Next.js Template) — ship faster
+NVT is a lean starter built on [vinext](https://github.com/cloudflare/vinext), Cloudflare's Vite reimplementation of the Next.js App Router. You write the `app/` directory, layouts, server components and `next/*` imports you already know, but it builds with Vite and runs natively on Workers. No Next.js, no webpack, no OpenNext adapter.
 
-NNT is a **production-lean Next.js App Router starter** with opinionated UX defaults (smooth scroll + navigation helpers), modern styling, optional DB wiring, and **Cloudflare Workers** support.
+## Features
 
-**Bundling and dev:** this template ships with **Vinext** as the default bundler and dev server (`pnpm dev`, `pnpm build`, etc.). Vinext sits on top of Vite and targets the same App Router codebase; you still author a normal Next.js app.
+- **vinext + Vite 8**: App Router, RSC and SSR through `@vitejs/plugin-rsc`, built for `workerd` by `@cloudflare/vite-plugin`.
+- **Cloudflare-native**: the site deploys as a Worker, with a second standalone Worker (`src/cloudflare/worker.ts`) for webhooks and edge APIs.
+- **Tailwind v4 + SCSS**: utility-first, with SCSS modules for the hard parts.
+- **Theming**: `next-themes` with CSS variables in `src/backbone/themes.scss`.
+- **Smooth scroll + navigation**: Lenis and a `navigate()` helper in `src/backbone/Backbone.tsx`, plus a `<BetterA />` link.
+- **Scroll animations**: `nitlix-aos`, re-initialised on route change.
+- **Metadata**: sensible defaults via `nitlix-metagen`.
+- **Database (optional)**: Drizzle ORM on Neon serverless Postgres.
+- **i18n (optional)**: a `[locale]` segment, with locale redirects in `src/proxy.ts` (picked up automatically).
+- **Env handling that's safe by default**: `.env` files load for both `dev` and `build`; only `NEXT_PUBLIC_*` reaches the browser.
 
-If you’re evaluating templates, this README is written to help you decide quickly.
+## Getting started
 
-## Vinext vs plain Next.js
-
-If you want to run **plain Next.js** only—no Vinext, no Vite, and no optional Vinext site worker—ask your local AI (Cursor, Copilot, etc.) to read and follow **`DISABLE_VINEXT.md`**. That doc lists the exact `package.json` changes, what to uninstall, and which files to delete.
-
-## Template fit (pick this when…)
-
-- **You want**: a clean App Router baseline with theming, metadata defaults, smooth scrolling, and a small navigation “backbone”.
-- **You don’t want**: a huge starter with auth/payments/content systems prebuilt.
-- **You may also want**: a Worker in the same repo for edge endpoints / webhooks / background-ish edge tasks.
-
-## What you get out of the box
-
-- **Vinext by default**: Vite-based bundler and CLI for dev/build/start/lint (`package.json` scripts); swap to plain Next via `DISABLE_VINEXT.md` if you prefer.
-- **Next.js App Router**: `src/app/*`
-- **Theme switching**: `next-themes` + CSS variables in `src/backbone/themes.scss`
-- **Smooth scrolling**: Lenis integrated via `src/backbone/Backbone.tsx`
-- **Navigation helper**: `NavigationContext.navigate(...)` + `<BetterA />` link component
-- **AOS**: `nitlix-aos` initialized on route changes (`src/lib/Aos/Aos.tsx`)
-- **Metadata defaults**: `nitlix-metagen` in `src/app/layout.tsx`
-- **Styling**: Tailwind + SCSS (`src/app/globals.css`, `src/app/animations.scss`)
-- **Database (optional)**: Drizzle ORM + Neon serverless Postgres (`src/db/*`)
-- **i18n routing (optional)**:
-    - Locale route segment: `src/app/[locale]/page.tsx`
-    - Locale redirect logic present in `src/proxy.ts` (wire it as middleware if you want redirects)
-- **Cloudflare Workers (optional)**:
-    - Entrypoint: `src/cloudflare/worker.ts`
-    - Config: `wrangler.jsonc`
-
-## Quickstart
-
-### Option A — CLI (create-napp)
-
-If you use `create-napp`, install it with pnpm and run it:
+Requires [Bun](https://bun.sh).
 
 ```bash
-pnpm add -g create-napp@latest
-create-napp
+bunx create-napp@latest
 ```
 
-### Option B — Clone
+Or clone it:
 
 ```bash
-gh repo clone Nitlix/NNT <your-project>
-cd <your-project>
-pnpm i
-pnpm dev
+gh repo clone nitlix/NVT my-app
+cd my-app
+bun install
+bun run dev
 ```
 
-Then open `http://localhost:3000`.
+Open [http://localhost:3000](http://localhost:3000) and start editing `src/app/[locale]/page.tsx`.
 
-## Common commands (pnpm)
+## Scripts
 
-```bash
-pnpm dev        # vite dev on :3000 (vinext plugin)
-pnpm build      # vite build (vinext plugin)
-pnpm start      # Vinext start
-pnpm lint       # Vinext lint
-pnpm ws         # Wrangler dev (Cloudflare Worker)
-pnpm wt         # Wrangler types (Cloudflare Worker)
+| Command                 | What it does                                       |
+| ----------------------- | -------------------------------------------------- |
+| `bun run dev`           | Vite dev server on `:3000`                         |
+| `bun run build`         | Production build for Workers                       |
+| `bun run start`         | Serve the production build locally                 |
+| `bun run lint`          | Lint                                               |
+| `bun run deploy:site`   | Deploy the site Worker (`wrangler.jsonc`)          |
+| `bun run deploy:worker` | Deploy the standalone Worker (`wrangler-worker.jsonc`) |
+| `bun run ws`            | Run the standalone Worker locally                  |
+| `bun run wt`            | Generate Worker binding types                      |
+
+## Project structure
+
+```
+src/
+├── app/              App Router: layout, pages, global styles
+├── backbone/         Navigation, smooth scroll, themes
+├── components/       Shared components
+├── cloudflare/       Standalone Worker entry
+├── db/               Drizzle client and schema
+├── fonts/            Local fonts (Geist, Neue Montreal, ...)
+├── lib/              AOS wrapper
+└── proxy.ts          Locale redirect (auto-wired by vinext)
 ```
 
 ## Environment variables
 
-`.env` files are loaded by `vite.env.ts`, wired up in `vite.config.ts`, so this works with plain `vite dev` / `vite build` (vinext 1.x no longer preloads them for you).
+`vite.env.ts` loads `.env` files for both `vite dev` and `vite build`.
 
-- **Load order** (highest first): shell/CI → `.env.<mode>.local` → `.env.local` → `.env.<mode>` → `.env`. `vite dev` is `development`, `vite build` is `production`.
-- **`NEXT_PUBLIC_*`**: baked into **both** server and client bundles.
-- **Everything else**: baked into **server bundles only** (server components, route handlers, actions), never into browser bundles.
-- Values are baked in at build time because a deployed Worker never reads `.env`.
-- **Cloudflare dashboard**: *Build variables* behave like the shell: `NEXT_PUBLIC_*` gets baked into server + client, other build variables do **not** reach server code. Put server-only values in the Worker's runtime *Variables and Secrets*; server code reads them via `process.env` at runtime (`nodejs_compat`).
-- To override a value for one build, set it in the shell: `SOME_KEY=x bun run build`.
-- Restart `bun run dev` after editing `.env`.
+- **Load order** (highest first): shell/CI, `.env.<mode>.local`, `.env.local`, `.env.<mode>`, `.env`. `dev` is `development`, `build` is `production`.
+- **`NEXT_PUBLIC_*`** is baked into server and client bundles. Everything else stays in server bundles only.
+- Values are baked in at build time, since a deployed Worker never reads `.env`. Put server secrets you don't want in the bundle in the Worker's runtime *Variables and Secrets*; server code reads them through `process.env` (`nodejs_compat`).
+- Override one build from the shell: `SOME_KEY=x bun run build`. Restart `dev` after editing `.env`.
 
-- **`DATABASE_URL`**: required if you use Drizzle/Neon (`src/db/db.ts`) or run drizzle tooling (`drizzle.config.ts`).
+| Variable       | Needed for                                      |
+| -------------- | ----------------------------------------------- |
+| `DATABASE_URL` | Drizzle/Neon (`src/db/db.ts`, `drizzle.config.ts`) |
 
-## Where to edit things
+## Deploy
 
-- **App shell**: `src/app/layout.tsx` (theme provider, backbone, AOS, metadata defaults)
-- **Locale page**: `src/app/[locale]/page.tsx`
-- **Theme switch UI**: `src/components/ThemeSwitcher.tsx`
-- **Navigation/smooth scroll**: `src/backbone/Backbone.tsx`
-- **DB schema**: `src/db/schema.ts`
-- **Worker**: `src/cloudflare/worker.ts` + `wrangler.jsonc`
+```bash
+bunx wrangler login
+bun run deploy:site
+```
 
-## For contributors / agents
+Or connect the repo in the Cloudflare dashboard with `bun run build` as the build command. Pushes to `main` redeploy.
 
-See `FOR_AGENTS.md` for a repo-wide overview (structure, modules, scripts, and the worker setup).
+## For agents
+
+[`FOR_AGENTS.md`](FOR_AGENTS.md) has a repo-wide overview for AI coding agents.

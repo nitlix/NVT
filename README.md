@@ -1,7 +1,7 @@
 <h1>
   <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="assets/wordmark-white.svg">
-    <img alt="NVT" src="assets/wordmark-black.svg" height="48">
+    <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/nitlix/NVT/main/assets/wordmark-white.svg">
+    <img alt="NVT" src="https://raw.githubusercontent.com/nitlix/NVT/main/assets/wordmark-black.svg" height="48">
   </picture>
 </h1>
 
